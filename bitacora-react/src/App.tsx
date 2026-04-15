@@ -2,6 +2,10 @@
 import './App.css'
 
 function App() {
+  const datos = [
+  { kmInicio: 10000, kmFin: 10200, litros: 20 },
+  { kmInicio: 10200, kmFin: 10400, litros: 30 }
+];
   return (
     <div className="bg-linear-to-br from-blue-900 to-blue-700 min-h-screen flex items-center justify-center font-sans">
       <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-2xl">
@@ -33,12 +37,16 @@ function App() {
             Registro de Consumo:
           </h2>
 
-          <ul className="space-y-2">
-            {/* lista */}
-          </ul>
-        </div>
+        <ul className="space-y-2">
+         {datos.map((item, index) => (
+          <li key={index}>
+              {item.kmInicio} → {item.kmFin} | {item.litros}L
+          </li>
+       ))}
+  </ul>
+          </div>
 
-      </div>
+        </div>
     </div>
   );
 }
